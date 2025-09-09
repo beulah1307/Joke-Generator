@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>😂 Random Joke Generator</title>
+<style>
+  * {margin:0;padding:0;box-sizing:border-box;}
+  body {
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#c48efa,#ea64fc);
+    overflow:hidden;
+  }
+  .joke-container {
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:40px;
+    max-width:500px;
+    color:#fff;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    animation:fadeIn 1s ease forwards;
+  }
+  h1 {font-size:2rem;margin-bottom:20px;}
+  .joke-text {
+    font-size:1.2rem;font-weight:500;line-height:1.6;
+    background:#fff;color:#333;
+    padding:20px;border-radius:15px;margin-bottom:25px;
+    box-shadow:inset 0 0 10px rgba(0,0,0,0.2);
+    transition:transform 0.3s ease;
+  }
+  .joke-text:hover {transform:scale(1.05);}
+  button {
+    background:linear-gradient(45deg,#ff512f,#dd2476);
+    color:#fff;border:none;border-radius:50px;
+    padding:12px 30px;font-size:1rem;font-weight:bold;
+    cursor:pointer;position:relative;overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,0.3);
+    transition:transform 0.3s ease;
+  }
+  button::before {
+    content:"";position:absolute;top:0;left:-75%;
+    width:50%;height:100%;background:rgba(255,255,255,0.4);
+    transform:skewX(-25deg);
+  }
+  button:hover {transform:translateY(-3px);}
+  button:hover::before {animation:shine 0.8s forwards;}
+  @keyframes shine {
+    0%{left:-75%;}50%{left:125%;}100%{left:125%;}
+  }
+  @keyframes fadeIn {
+    from{opacity:0;transform:translateY(40px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+</style>
+</head>
+<body>
+
+<div class="joke-container">
+  <h1>😂 Random Joke Generator</h1>
+  <div class="joke-text" id="joke">Click the button to get a joke!</div>
+  <button onclick="generateJoke()">Get a New Joke</button>
+</div>
+
+<script>
+  const jokes = [
+    "Why don’t skeletons fight each other? They don’t have the guts!",
+    "I told my wife she was drawing her eyebrows too high. She looked surprised.",
+    "Why don’t scientists trust atoms? Because they make up everything!",
+    "I would tell you a construction pun, but I’m still working on it.",
+    "Why did the scarecrow win an award? Because he was outstanding in his field!",
+    "I’m reading a book about anti-gravity. It’s impossible to put down!",
+    "Did you hear about the mathematician who’s afraid of negative numbers? He’ll stop at nothing to avoid them!",
+    "Why don’t programmers like nature? It has too many bugs.",
+    "I used to play piano by ear, but now I use my hands.",
+    "What do you call fake spaghetti? An Impasta!",
+    // --- 20 MORE JOKES BELOW ---
+    "Why did the bicycle fall over? Because it was two-tired!",
+    "Parallel lines have so much in common. It’s a shame they’ll never meet.",
+    "I asked the IT guy, ‘How do you make a motherboard?’ He said, ‘I tell her about my job.’",
+    "I told my computer I needed a break, and now it won’t stop sending me KitKat ads.",
+    "Why don’t eggs tell jokes? They’d crack each other up!",
+    "Why did the math book look sad? Because it had too many problems.",
+    "I’m on a seafood diet. I see food and I eat it.",
+    "Why did the golfer bring two pairs of pants? In case he got a hole in one.",
+    "I couldn’t figure out how to put my seatbelt on. Then it ‘clicked’!",
+    "I used to be addicted to soap, but I’m clean now.",
+    "Why don’t some couples go to the gym? Because some relationships don’t work out.",
+    "Want to hear a joke about paper? Never mind, it’s tearable.",
+    "Why did the coffee file a police report? It got mugged.",
+    "I told my suitcase no vacations this year. Now I’m dealing with emotional baggage.",
+    "Why did the orange stop? Because it ran out of juice!",
+    "I tried to catch fog yesterday. Mist.",
+    "Why can’t your nose be 12 inches long? Because then it would be a foot.",
+    "What do you call cheese that isn’t yours? Nacho cheese.",
+    "Why do cows have hooves instead of feet? Because they lactose.",
+    "Why did the cookie go to the hospital? Because it felt crumby."
+  ];
+
+  function generateJoke(){
+    const randomIndex = Math.floor(Math.random() * jokes.length);
+    const jokeBox = document.getElementById('joke');
+    jokeBox.textContent = jokes[randomIndex];
+
+    // small animation on update
+    jokeBox.style.transform = 'scale(1.2)';
+    setTimeout(()=> {
+      jokeBox.style.transform = 'scale(1)';
+    },150);
+  }
+</script>
+
+</body>
+</html>
